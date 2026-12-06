@@ -1,0 +1,29 @@
+{
+  "name": "discovery",
+  "seeds": [
+    100,
+    101,
+    102,
+    103
+  ],
+  "steps": 8,
+  "methods": [
+    "frozen",
+    "recursive",
+    "fixed_hard",
+    "fixed_lr1",
+    "fixed_lr2",
+    "fixed_lr4",
+    "feedback_0.25",
+    "feedback_0.5",
+    "feedback_1.0"
+  ],
+  "generations": 18,
+  "contexts": 32,
+  "styles": 12,
+  "samples_per_context": 32,
+  "device": "CPU",
+  "architecture": "shared MLP, 48 hidden units, tanh",
+  "phase": "exploratory",
+  "source_sha256": "0762fa5bc2d4034d48fdbd9c612904b427e96c4698b3fb563eb294903a39760b"
+}

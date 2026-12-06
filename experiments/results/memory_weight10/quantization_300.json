@@ -1,0 +1,6 @@
+{
+  "minimum_reconstructed_probability_ratio": 0.5615476369857788,
+  "maximum_log_probability_error": 0.5770587921142578,
+  "max_theoretical_log_error_bound": 0.9360597133636475,
+  "packed_payload_bytes": 20736
+}

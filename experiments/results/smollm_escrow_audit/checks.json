@@ -1,0 +1,6 @@
+{
+  "seeds": 20,
+  "all_pointwise_logloss_bounds_pass": true,
+  "rho": 0.51,
+  "scope": "fixed transductive prefix bank; token probabilities, not complete-sequence semantic diversity"
+}

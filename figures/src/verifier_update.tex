@@ -1,0 +1,75 @@
+\documentclass[10pt,border=2pt]{standalone}
+\input{figures/src/style}
+\begin{document}
+\begin{tikzpicture}
+\path[use as bounding box] (0,0) rectangle (15.55,8.60);
+\node[panel] at (.12,8.28) {\lettermark{A} Compute the common weight directly and sample the correction};
+\node[note,anchor=base west] at (.12,7.85) {The verifier guarantees a weight of at least $c$ for every response.};
+
+\fill[paperwarm] (.12,5.42) rectangle (2.36,7.23);
+\draw[rulegray] (.12,5.42) rectangle (2.36,7.23);
+\node[font=\bfseries] at (1.24,6.86) {Teacher $p$};
+\node[align=center,font=\small] at (1.24,6.38) {All response\\probabilities};
+\fill[muted] (.69,5.66) rectangle (.95,6.06);
+\fill[muted] (1.10,5.66) rectangle (1.36,5.84);
+\fill[cobalt] (1.51,5.66) rectangle (1.77,5.74);
+\draw[muted,line width=.45pt] (.56,5.66) -- (1.88,5.66);
+
+\fill[paperblue] (3.05,6.57) rectangle (11.33,7.49);
+\node[anchor=west,font=\bfseries,text=cobalt] at (3.27,7.19) {Teacher contribution};
+\node[anchor=west,font=\small] at (3.27,6.87) {Multiply each probability by $c$.};
+\draw[rulegray] (9.26,6.74) -- (9.26,7.32);
+\node[font=\large,text=cobalt] at (10.49,7.03) {$cp_i$};
+
+\fill[paperwarm] (3.05,5.06) rectangle (11.33,5.98);
+\node[anchor=west,font=\bfseries] at (3.27,5.68) {Sampled correction};
+\node[anchor=west,font=\small] at (3.27,5.36) {Score the draws and subtract $c$.};
+\draw[rulegray] (9.26,5.23) -- (9.26,5.81);
+\node[font=\large] at (10.35,5.52) {$(w_i-c)f_i$};
+
+\draw[mainroute] (2.36,6.84) -- (2.70,6.84) -- (2.70,7.03) -- (3.05,7.03);
+\draw[route] (2.36,5.74) -- (2.70,5.74) -- (2.70,5.52) -- (3.05,5.52);
+
+\fill[paperblue] (12.31,5.42) rectangle (15.41,7.23);
+\draw[cobalt,line width=.7pt] (12.31,5.42) rectangle (15.41,7.23);
+\node[font=\bfseries,text=cobalt] at (13.86,6.86) {Training target};
+\node[font=\Large,text=cobalt] at (13.86,6.31) {$\widehat T_i$};
+\node[font=\small] at (13.86,5.73) {Add both terms.};
+\draw[mainroute] (11.33,7.03) -- (11.81,7.03) -- (11.81,6.77) -- (12.31,6.77);
+\draw[route] (11.33,5.52) -- (11.81,5.52) -- (11.81,5.91) -- (12.31,5.91);
+
+\draw[rulegray,line width=.55pt] (.12,4.65) -- (15.41,4.65);
+\node[panel] at (.12,4.27) {\lettermark{B} One batch, three possible responses};
+\node[note,anchor=base west] at (.12,3.84) {All 12 draws show $A$. The verifier weights are $(0.5,\,0.5,\,1)$.};
+
+\fill[paperblue] (.12,.41) rectangle (15.41,1.05);
+\draw[rulegray,line width=.5pt] (.12,3.01) -- (15.41,3.01);
+\draw[rulegray,line width=.5pt] (1.64,.41) -- (1.64,3.36);
+\draw[rulegray,line width=.5pt] (6.13,.41) -- (6.13,3.36);
+\draw[rulegray,line width=.5pt] (10.69,.41) -- (10.69,3.36);
+\node[anchor=west,font=\small\bfseries] at (.29,3.25) {Answer};
+\node[anchor=west,font=\bfseries] at (1.89,3.25) {Teacher};
+\node[anchor=west,font=\bfseries] at (6.39,3.25) {Weighted samples};
+\node[anchor=west,font=\bfseries,text=cobalt] at (10.95,3.25) {Proposed update};
+\node[anchor=west] at (.29,2.43) {$A$};
+\node[anchor=west] at (.29,1.59) {$B$};
+\node[anchor=west,text=cobalt,font=\bfseries] at (.29,.73) {$C$};
+\node[anchor=west,font=\scriptsize,text=cobalt] at (.67,.73) {rare};
+
+\foreach \x/\y/\n/\col in {
+  1.89/2.43/90/muted,1.89/1.59/8/muted,1.89/.73/2/cobalt,
+  6.39/2.43/100/muted,6.39/1.59/0/muted,6.39/.73/0/vermilion,
+  10.95/2.43/90/cobalt,10.95/1.59/8/cobalt,10.95/.73/2/cobalt%
+} {
+  \pgfmathsetmacro{\rightedge}{\x+2.52*\n/100}
+  \path[fill=rulegray!65] (\x,\y-.07) rectangle (\x+2.52,\y+.07);
+  \ifnum\n>0
+    \fill[\col] (\x,\y-.07) rectangle (\rightedge,\y+.07);
+  \else
+    \draw[\col,line width=.85pt] (\x,\y-.10) -- (\x,\y+.10);
+  \fi
+  \node[anchor=east,text=\col,font=\bfseries] at (\x+3.83,\y) {\n\%};
+}
+\node[note,anchor=base west,font=\footnotesize] at (.12,.10) {Targets in panel B are normalized to show response probabilities.};
+\end{tikzpicture}
+\end{document}

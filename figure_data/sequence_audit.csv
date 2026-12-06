@@ -1,0 +1,5 @@
+backend,seed,split,method,variant,absolute_correct_canonical_mass,conditional_canonical_correctness,rare_valid_absolute_mass,rare_coverage,mean_total_variation,max_total_variation,mean_logloss_cost_bound,mean_added_branch_probability
+hf,20261114,train_contexts,repeated_filter,original,0.9587847926082028,0.9960925006789596,0.0005608018659326,0.0,0.0,0.0,0.0,0.0
+hf,20261114,train_contexts,repeated_filter,escrow,0.956202828414944,0.992798832972473,0.0133336351557903,1.0,0.0159888270188599,0.047411183162712,0.0161778484527075,0.0159958290306137
+hf,20261115,train_contexts,repeated_filter,original,0.8901687826207865,0.9372493620741764,8.731876921206974e-05,0.0,0.0,0.0,0.0,0.0
+hf,20261115,train_contexts,repeated_filter,escrow,0.8879904378891285,0.9343197301904134,0.0091245766143287,1.0,0.0125165009300437,0.0157703513674395,0.0125983975332934,0.0125177327807259

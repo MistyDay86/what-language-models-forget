@@ -1,0 +1,17 @@
+{
+  "replicates": 5000,
+  "p0": [
+    0.01,
+    0.05,
+    0.2
+  ],
+  "n": [
+    1024,
+    4096,
+    16384
+  ],
+  "rho": 0.5,
+  "seed": 912736,
+  "phase": "specified before results",
+  "model": "categorical MLE / binomial resampling"
+}

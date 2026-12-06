@@ -1,0 +1,29 @@
+{
+  "escrow_replayed_model_metric_max_error": 0.0,
+  "controlled_inclusion_vs_accumulated": {
+    "mean_difference": 0.0008451297485585,
+    "ci95_low": 0.0004068032962234,
+    "ci95_high": 0.0013048359037954
+  },
+  "smollm_fixed_reference_nll": {
+    "old_difference": -0.0530121222138404,
+    "old_ci": [
+      -0.0699128694459795,
+      -0.0368815050646662
+    ],
+    "new_difference": -0.0803570538759233,
+    "new_ci": [
+      -0.0970550950244071,
+      -0.0636211898922921
+    ]
+  },
+  "original_gpu_filter_escrow": {
+    "conditional_quality_before": 0.966670931376568,
+    "conditional_quality_after": 0.9635592815814431,
+    "absolute_quality_before": 0.9244767876144946,
+    "absolute_quality_after": 0.9220966331520362,
+    "coverage_before": 0.0,
+    "coverage_after": 1.0,
+    "mean_tv": 0.0142526639744518
+  }
+}

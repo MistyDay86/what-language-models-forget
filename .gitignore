@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+*.pt
+*.log
+.DS_Store
+Thumbs.db
+experiments/replications/
+pilot/runs/
+pilot/RESULTS_FOR_CHAT.json

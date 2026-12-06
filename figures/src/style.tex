@@ -1,0 +1,24 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{ink}{HTML}{24221F}
+\definecolor{muted}{HTML}{59534B}
+\definecolor{rulegray}{HTML}{D3CBC0}
+\definecolor{gridline}{HTML}{E8E1D6}
+\definecolor{paperwarm}{HTML}{F7F3EB}
+\definecolor{cobalt}{HTML}{2644BC}
+\definecolor{vermilion}{HTML}{AF3527}
+\definecolor{paperblue}{HTML}{EEF1FF}
+\tikzset{
+  every picture/.style={line cap=round,line join=round},
+  every node/.style={text=ink,inner sep=0pt,outer sep=0pt},
+  panel/.style={anchor=base west,font=\bfseries\large},
+  note/.style={font=\small,text=muted},
+  ticks/.style={font=\footnotesize,text=muted},
+  axis/.style={line width=.6pt,draw=ink},
+  grid/.style={line width=.45pt,draw=gridline},
+  route/.style={draw=muted,line width=.75pt,-{Latex[length=2mm]}},
+  mainroute/.style={draw=cobalt,line width=.95pt,-{Latex[length=2mm]}},
+}
+\newcommand{\lettermark}[1]{\textcolor{cobalt}{#1}\enspace}

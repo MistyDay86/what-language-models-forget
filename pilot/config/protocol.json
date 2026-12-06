@@ -1,0 +1,30 @@
+{
+  "protocol_version": "0.1.0",
+  "date": "2026-11-14",
+  "project": "AI_Autophagy",
+  "root_colab": "/content/gdrive/MyDrive/Colab Notebooks/AI_Autophagy",
+  "scientific_status": "EXPLORATORY_METHOD_DEVELOPMENT",
+  "primary_claim": "Evaluate generational evidence reuse, finite-sample drift and independent evidence revisions. No novelty or LLM efficacy claim is established.",
+  "independent_unit": "complete seed-lineage",
+  "primary_endpoints": [
+    "quality",
+    "rare_valid_mass",
+    "valid_gini",
+    "restricted_candidate_mass"
+  ],
+  "negative_controls": [
+    "frozen",
+    "fixed_reference",
+    "population_equivalence"
+  ],
+  "analysis": "paired lineage AUC differences; pilot descriptive; 95% lineage bootstrap only with >=5 independent seeds; no token-level or generation-level pseudoreplication",
+  "evidence_policy": "IDs and independence labels are oracle-provided in the controlled benchmark. No semantic provenance detector is implemented.",
+  "novelty_stop_rule": "Population incremental updates equal a fixed-reference KL/reward target. An observed neural difference must be explained by optimization/sampling, not treated as new information.",
+  "external_validation_required": [
+    "independent architecture",
+    "open-ended human-authored corpus",
+    "fallible verifier with independently audited calibration"
+  ],
+  "retain_failed_runs": true,
+  "test_set_policy": "held-out prompt templates are evaluation-only; oracle truths in metrics never enter targets except scheduled documented events or explicitly labelled oracle arm"
+}

@@ -1,0 +1,67 @@
+\documentclass[10pt,border=2pt]{standalone}
+\input{figures/src/style}
+\input{figures/src/plot_values}
+\begin{document}
+\begin{tikzpicture}
+\path[use as bounding box] (0,0) rectangle (15.55,5.22);
+\node[panel] at (.12,4.93) {\lettermark{A} A finite batch can miss it};
+\node[panel] at (8.02,4.93) {\lettermark{B} Repeated fitting can lose it};
+\node[note,anchor=base west] at (.12,4.51) {Chance of missing the response in one batch};
+\node[note,anchor=base west] at (8.02,4.51) {Chance the response has reached zero probability};
+\draw[draw=rulegray,line width=.45pt] (7.74,.45) -- (7.74,4.95);
+
+\begin{scope}[shift={(.78,1.34)}]
+\foreach \y/\p in {0/0,.6875/25,1.375/50,2.0625/75,2.75/100} {
+  \draw[grid] (0,\y) -- (6.1,\y);
+  \node[ticks,anchor=east] at (-.10,\y) {\p\%};
+}
+\foreach \x/\n in {0/0,1.22/30,2.44/60,3.66/90,4.88/120,6.10/150} {
+  \draw[axis] (\x,0) -- ++(0,-.08);
+  \node[ticks,anchor=north] at (\x,-.17) {\n};
+}
+\draw[axis] (0,2.75) -- (0,0) -- (6.10,0);
+\rareLow
+\rareFocus
+\rareHigh
+\draw[vermilion,densely dotted,line width=.65pt] (.488,0) -- (.488,\missingExampleY);
+\fill[vermilion] (.488,\missingExampleY) circle (1.8pt);
+\draw[vermilion,line width=.6pt] (.55,\missingExampleY) -- (.94,2.42);
+\fill[white] (.94,2.35) rectangle (3.39,2.64);
+\node[anchor=west,font=\small,text=vermilion] at (.98,2.49) {\textbf{\missingExample\%} at 12 draws};
+\node[font=\small] at (3.05,-.64) {Draws per batch};
+\end{scope}
+
+\begin{scope}[shift={(8.68,1.34)}]
+\foreach \y/\p in {0/0,.6875/25,1.375/50,2.0625/75,2.75/100} {
+  \draw[grid] (0,\y) -- (6.1,\y);
+  \node[ticks,anchor=east] at (-.10,\y) {\p\%};
+}
+\foreach \x/\g in {0/0,1.525/4,3.05/8,4.575/12,6.10/16} {
+  \draw[axis] (\x,0) -- ++(0,-.08);
+  \node[ticks,anchor=north] at (\x,-.17) {\g};
+}
+\draw[axis] (0,2.75) -- (0,0) -- (6.10,0);
+\extinctTwelve
+\extinctFortyEight
+\draw[cobalt,very thick] (0,0) -- (6.1,0);
+\begin{scope}[xshift=-.52cm]
+\fill[white] (2.46,.32) rectangle (6.06,1.21);
+\draw[vermilion,very thick] (2.56,1.03) -- (2.96,1.03);
+\node[anchor=west,font=\small] at (3.09,1.03) {Fit to 12 draws};
+\draw[ink,densely dashed] (2.56,.72) -- (2.96,.72);
+\node[anchor=west,font=\small] at (3.09,.72) {Fit to 48 draws};
+\draw[cobalt,very thick] (2.56,.41) -- (2.96,.41);
+\node[anchor=west,font=\small] at (3.09,.41) {Proposed update (neutral)};
+\end{scope}
+\node[font=\small] at (3.05,-.64) {Generation};
+\end{scope}
+
+\draw[ink,densely dashed] (.27,.18) -- (.62,.18);
+\node[anchor=west,font=\footnotesize] at (.74,.18) {$p=1\%$};
+\draw[vermilion,very thick] (2.02,.18) -- (2.37,.18);
+\node[anchor=west,font=\footnotesize] at (2.49,.18) {$p=2\%$};
+\draw[cobalt,densely dotted] (3.77,.18) -- (4.12,.18);
+\node[anchor=west,font=\footnotesize] at (4.24,.18) {$p=5\%$};
+\node[note,anchor=west] at (8.72,.18) {Initial probability $p=2\%$ in both fitting runs};
+\end{tikzpicture}
+\end{document}

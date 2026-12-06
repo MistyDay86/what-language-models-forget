@@ -1,0 +1,8 @@
+{
+  "replicates_per_setting": 100000,
+  "total_batches": 600000,
+  "all_support_bounds_pass": true,
+  "all_gradient_variance_comparisons_pass": true,
+  "neutral_target_max_error": 0.0,
+  "normalization_note": "The unbiasedness theorem applies to unnormalized targets and their likelihood gradients, not ratios of random sums."
+}

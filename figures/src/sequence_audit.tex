@@ -1,0 +1,56 @@
+\documentclass[10pt,border=2pt]{standalone}
+\input{figures/src/style}
+\input{figures/src/plot_values}
+\begin{document}
+\begin{tikzpicture}
+\path[use as bounding box] (0,0) rectangle (15.55,4.53);
+
+\node[panel] at (2.10,4.18) {Rare coverage};
+\node[panel] at (6.64,4.18) {Rare answer};
+\node[panel] at (11.17,4.18) {Correctness};
+\node[note,anchor=base west] at (2.10,3.77) {Prompts meeting the floor};
+\node[note,anchor=base west] at (6.64,3.77) {Absolute probability};
+\node[note,anchor=base west] at (11.17,3.77) {Within canonical answers};
+
+\fill[paperwarm] (.12,2.21) rectangle (15.39,3.30);
+\fill[paperblue] (.12,.94) rectangle (15.39,2.02);
+\draw[rulegray] (1.93,.94) -- (1.93,3.31)
+  (6.43,.94) -- (6.43,3.31)
+  (10.95,.94) -- (10.95,3.31);
+\node[font=\footnotesize\bfseries,anchor=west] at (.27,2.78) {Before};
+\node[font=\footnotesize\bfseries,anchor=west,text=cobalt] at (.27,1.52) {With floor};
+
+\foreach \start/\y/\fraction/\col in {
+  2.10/2.64/\auditCoverageBefore/muted,
+  2.10/1.38/\auditCoverageAfter/cobalt%
+} {
+  \pgfmathsetmacro{\rightedge}{\start+3.93*\fraction/100}
+  \fill[rulegray!65] (\start,\y-.025) rectangle (\start+3.93,\y+.025);
+  \fill[\col] (\start,\y-.034) rectangle (\rightedge,\y+.034);
+  \fill[\col] (\rightedge,\y) circle (1.8pt);
+  \node[anchor=west,font=\bfseries\large,text=\col] at (\start,\y+.31) {\fraction\%};
+}
+
+\foreach \start/\y/\fraction/\col in {
+  6.64/2.64/\auditRareBefore/muted,
+  6.64/1.38/\auditRareAfter/cobalt%
+} {
+  \pgfmathsetmacro{\rightedge}{\start+3.93*\fraction/1.2}
+  \fill[rulegray!65] (\start,\y-.025) rectangle (\start+3.93,\y+.025);
+  \fill[\col] (\start,\y-.034) rectangle (\rightedge,\y+.034);
+  \fill[\col] (\rightedge,\y) circle (1.8pt);
+  \node[anchor=west,font=\bfseries\large,text=\col] at (\start,\y+.31) {\fraction\%};
+}
+
+\node[anchor=west,font=\bfseries\large] at (11.17,2.88) {\auditCorrectnessBefore\%};
+\node[anchor=west,font=\bfseries\large,text=vermilion] at (11.17,1.62)
+  {\auditCorrectnessAfter\%};
+\node[anchor=west,font=\small,text=vermilion] at (11.17,1.24)
+  {$-\auditCost$ percentage points};
+
+\node[ticks,anchor=west] at (2.10,.58) {$0\%$};
+\node[ticks,anchor=east] at (6.03,.58) {$100\%$};
+\node[ticks,anchor=west] at (6.64,.58) {$0\%$};
+\node[ticks,anchor=east] at (10.57,.58) {$1.2\%$};
+\end{tikzpicture}
+\end{document}

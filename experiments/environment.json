@@ -1,0 +1,16 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "device": "CPU",
+  "torch_threads": 2,
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "torch": "2.5.1+cpu",
+    "transformers": "4.46.3",
+    "safetensors": "0.8.0",
+    "reportlab": "4.4.9"
+  }
+}

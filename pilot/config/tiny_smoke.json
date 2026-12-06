@@ -1,0 +1,46 @@
+{
+  "seeds": [
+    7
+  ],
+  "generations": 2,
+  "contexts": 4,
+  "styles": 4,
+  "samples_per_context": 32,
+  "beta": 1.0,
+  "initial_steps": 10,
+  "generation_steps": 2,
+  "batch_contexts": 2,
+  "learning_rate": 0.001,
+  "warm_start": true,
+  "initial_wrong_mass": 0.12,
+  "style_prior": [
+    0.65,
+    0.25,
+    0.08,
+    0.02
+  ],
+  "quality_penalty": 3.0,
+  "rare_penalty": 1.0,
+  "revision_generation": 4,
+  "new_fact_generation": 5,
+  "methods": [
+    "incremental_exact",
+    "fixed_reference",
+    "frozen"
+  ],
+  "max_grad_norm": 1.0,
+  "model_dim": 64,
+  "layers": 2,
+  "heads": 4,
+  "save_generation_checkpoints": false,
+  "require_gpu": false,
+  "allow_cpu_smoke": true,
+  "open_generation_audit": false,
+  "minimum_initial_quality": 0.0,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0,
+  "dropout": 0.0,
+  "training_semantics": "conditional categorical distribution over eight canonical completion sequences; full-vocabulary LM log probabilities, exact sequence sums, no length normalization",
+  "phase": "PILOT_NO_CONFIRMATORY_TESTS",
+  "backend": "tiny"
+}

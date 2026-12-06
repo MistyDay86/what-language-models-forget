@@ -1,0 +1,75 @@
+{
+  "stage": "NB02_TINY",
+  "run_hash": "54a674893e0449ff4ec9ae0b311759dcc863c60bd62b16a9290888b0e29edcdf",
+  "protocol_hash": "3dc695fcf2bd416414d3330f3ff847aee8854e91bdf96c78763ea9ebb01ffe2e",
+  "config": {
+    "seeds": [
+      20261114,
+      20261115,
+      20261116
+    ],
+    "generations": 6,
+    "contexts": 24,
+    "styles": 4,
+    "samples_per_context": 32,
+    "beta": 1.0,
+    "initial_steps": 220,
+    "generation_steps": 40,
+    "batch_contexts": 4,
+    "learning_rate": 0.001,
+    "warm_start": true,
+    "initial_wrong_mass": 0.12,
+    "style_prior": [
+      0.65,
+      0.25,
+      0.08,
+      0.02
+    ],
+    "quality_penalty": 3.0,
+    "rare_penalty": 1.0,
+    "revision_generation": 4,
+    "new_fact_generation": 5,
+    "methods": [
+      "recursive",
+      "repeated_filter",
+      "incremental_sampled",
+      "incremental_exact",
+      "fixed_reference",
+      "frozen",
+      "oracle_replay"
+    ],
+    "max_grad_norm": 1.0,
+    "model_dim": 64,
+    "layers": 2,
+    "heads": 4,
+    "save_generation_checkpoints": false,
+    "require_gpu": true,
+    "allow_cpu_smoke": false,
+    "open_generation_audit": true,
+    "minimum_initial_quality": 0.65,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0,
+    "dropout": 0.0,
+    "training_semantics": "conditional categorical distribution over eight canonical completion sequences; full-vocabulary LM log probabilities, exact sequence sums, no length normalization",
+    "phase": "PILOT_NO_CONFIRMATORY_TESTS",
+    "backend": "tiny"
+  },
+  "source_hashes": {
+    "__init__.py": "19ba7988a224ec20165091516d0e9f6fda9417c76cb1c6121f9b05275e81d1ca",
+    "analysis.py": "65acb4c1d1f2cc0b511e2e030a640dd85b3dcdb3ceec7191505d3fd01821c234",
+    "common.py": "53e5698c7559ab5363c04470bf7bc0ce567a164640618fe6fa78ba0ecf4f64e7",
+    "core.py": "995cfbd9116db179251e9cce863f05b624d38ff982affb225992c4272289b009",
+    "cpu.py": "052320b4c9db26a3f275812659174015ebd86d512d4d922ec4ff841445a3fa74",
+    "neural.py": "ae383d111110dac8a81217fe91c99f1deb40970114297b9839741ecad7d0402d"
+  },
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "utc": "2026-11-26T21:52:59.764109+00:00",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpu": "Tesla T4"
+  },
+  "status": "COMPLETE"
+}

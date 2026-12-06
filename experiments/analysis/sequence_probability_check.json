@@ -1,0 +1,16 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "completion_events": 2,
+  "termination": "EOS",
+  "max_relative_error": 4.768372718899627e-07,
+  "absolute_probabilities": [
+    5.9815839073982945e-05,
+    7.545323629781382e-05
+  ],
+  "masked_label_reference": [
+    5.9815839073982945e-05,
+    7.545320031891563e-05
+  ],
+  "passed": true
+}

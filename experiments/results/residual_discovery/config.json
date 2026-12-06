@@ -1,0 +1,36 @@
+{
+  "seeds": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407
+  ],
+  "name": "residual_discovery",
+  "strength": 1.0,
+  "methods": [
+    "frozen",
+    "recursive",
+    "fixed_hard",
+    "fixed_residual",
+    "fixed_exact",
+    "incremental_hard_skip",
+    "incremental_residual",
+    "incremental_exact"
+  ],
+  "source_sha256": "bc4b9265d6f16d8eaa553cdfecc19d6022da685c8ad5f29bdc68fb1b88bc0ceb",
+  "samples_per_context": 16,
+  "response_support": 64,
+  "styles": 32,
+  "generation_steps": 16,
+  "generations": 18,
+  "information_events": [
+    1,
+    7,
+    13
+  ],
+  "phase": "exploratory"
+}

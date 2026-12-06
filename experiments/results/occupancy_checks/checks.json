@@ -1,0 +1,13 @@
+{
+  "exhaustive": {
+    "exhaustive_n_max": 6,
+    "support": 3,
+    "maximum_error": 1.2212453270876722e-15
+  },
+  "replicates": 100000,
+  "n": 8,
+  "cached_support_sets": 198,
+  "positive_residual_target_mse": 0.015124598124999998,
+  "set_residual_target_mse": 0.008107389458442823,
+  "set_estimator_max_component_bias": 0.0002137288037724061
+}

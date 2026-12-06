@@ -1,0 +1,103 @@
+[
+  {
+    "campaign": "contextual_controls_confirmation",
+    "sha256": "be8783a2f4fce730727cbfa87c876214832acaa77c57e1f9d099a6bd9e4e3b97",
+    "matching_source": "contextual_reference_controls.py"
+  },
+  {
+    "campaign": "discovery",
+    "sha256": "0762fa5bc2d4034d48fdbd9c612904b427e96c4698b3fb563eb294903a39760b",
+    "matching_source": "finite_feedback.py"
+  },
+  {
+    "campaign": "escrow_controls",
+    "sha256": "627c110816fb96a11f1b6c6cf569dfd4e0a6ae462227ef0e58155256e5649ae9",
+    "matching_source": "escrow_reference_controls.py"
+  },
+  {
+    "campaign": "memory_weight10",
+    "sha256": "ccd6ecd23a9892d6effd69ca35a503f7ede970d899925f8f195f6cfa5422c56c",
+    "matching_source": "language_memory_comparison.py"
+  },
+  {
+    "campaign": "memory_weight3",
+    "sha256": "ccd6ecd23a9892d6effd69ca35a503f7ede970d899925f8f195f6cfa5422c56c",
+    "matching_source": "language_memory_comparison.py"
+  },
+  {
+    "campaign": "natural_discovery",
+    "sha256": "c0ab809b7f61ec47311fb1df49ff780f427ed250f0abbcf65ebca35be07b89e5",
+    "matching_source": "language_experiment.py"
+  },
+  {
+    "campaign": "occupancy_confirmation",
+    "sha256": "2b43454fb68ffb7e1b33f26cfcc3c9bb63f0a7d6846a03a68c4dc637d7ad7d41",
+    "matching_source": "occupancy_evidence.py"
+  },
+  {
+    "campaign": "occupancy_discovery",
+    "sha256": "2576c46c7a00942805b3ab08c47681c17e9089f901f2324218ea15b71c89a539",
+    "matching_source": null,
+    "note": "Exploratory source version was not separately frozen; raw results retained but not used as confirmatory evidence."
+  },
+  {
+    "campaign": "occupancy_language_confirmation",
+    "sha256": "da204996da845924563274dfad76f98a3689df3b34da8adf614a930f0477de25",
+    "matching_source": "occupancy_language.py"
+  },
+  {
+    "campaign": "occupancy_language_discovery",
+    "sha256": "da204996da845924563274dfad76f98a3689df3b34da8adf614a930f0477de25",
+    "matching_source": "occupancy_language.py"
+  },
+  {
+    "campaign": "residual_confirmation",
+    "sha256": "bc4b9265d6f16d8eaa553cdfecc19d6022da685c8ad5f29bdc68fb1b88bc0ceb",
+    "matching_source": "residual_evidence.py"
+  },
+  {
+    "campaign": "residual_discovery",
+    "sha256": "bc4b9265d6f16d8eaa553cdfecc19d6022da685c8ad5f29bdc68fb1b88bc0ceb",
+    "matching_source": "residual_evidence.py"
+  },
+  {
+    "campaign": "residual_language_confirmation",
+    "sha256": "d8eb59667cdd198ff62365b177fb305912b3178068b7202e0b57dadbd1939487",
+    "matching_source": "residual_language.py"
+  },
+  {
+    "campaign": "residual_language_discovery",
+    "sha256": "1a61d8088e67116b75b73f3f6d89332256f9277a691ae9b2c6dda007ada8c5fc",
+    "matching_source": "residual_language_normalized.py"
+  },
+  {
+    "campaign": "residual_language_unbiased_discovery",
+    "sha256": "3423b964ca4532a438543d92bc115de6e5a43d0f425355e322254518dfdb8c77",
+    "matching_source": "residual_language_unbiased_discovery.py"
+  },
+  {
+    "campaign": "smollm_confirmation",
+    "sha256": "882eaeaa17cdfbb206f83cc2b8a3ff8b47bf38205f59c538b789a2833b10f125",
+    "matching_source": "smollm_adapter.py"
+  },
+  {
+    "campaign": "smollm_discovery",
+    "sha256": "882eaeaa17cdfbb206f83cc2b8a3ff8b47bf38205f59c538b789a2833b10f125",
+    "matching_source": "smollm_adapter.py"
+  },
+  {
+    "campaign": "strong_controls_confirmation",
+    "sha256": "d082bf0e1f346a392d625ab948a2f74099f8ddf314b85f9da993c80121f455fd",
+    "matching_source": "strong_reference_controls.py"
+  },
+  {
+    "campaign": "strong_controls_discovery",
+    "sha256": "d082bf0e1f346a392d625ab948a2f74099f8ddf314b85f9da993c80121f455fd",
+    "matching_source": "strong_reference_controls.py"
+  },
+  {
+    "campaign": "tail_discovery",
+    "sha256": "59587e8bf9f04453bcaf8103ed427e47dda7628d5b8928c594ec8049f6eede0b",
+    "matching_source": "language_tail_control.py"
+  }
+]

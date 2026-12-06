@@ -1,0 +1,8 @@
+{
+  "model_id": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "hidden": 576,
+  "vocab": 49152,
+  "parameters": 134515008,
+  "seconds": 19.294699755999318
+}

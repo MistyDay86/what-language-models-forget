@@ -1,0 +1,113 @@
+\subsection{Strong accumulated-reference controls and conservation cost}
+
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Q before & Q after & Tail before & Tail after & TV cost \\
+\midrule
+Accumulated hard & 96.519 & 96.473 & 75.86 & 100.00 & 0.207 \\
+Accumulated residual & 96.587 & 96.537 & 82.42 & 100.00 & 0.176 \\
+Accumulated inclusion residual & 96.604 & 96.551 & 80.94 & 100.00 & 0.182 \\
+Lower-envelope cache & 96.784 & 96.701 & 3.75 & 100.00 & 0.353 \\
+Exact target & 96.722 & 96.638 & 100.00 & 100.00 & 0.087 \\
+\bottomrule
+\end{tabular}
+\caption{Controlled graded-verifier experiment, 40 worlds/initializations. Correctness and tail coverage are percentages; TV cost is mean probability mass moved, in percentage points. After denotes sparse escrow with retention fraction 0.51. The exact target has more outcome-score information. Escrow is deployment-level postprocessing of the identical fitted model.}
+\label{tab:escrow}
+\end{table}
+
+Ordinary accumulation is a substantially stronger baseline than discarding batches. Against this contextual accumulated reference, inclusion residuals improve correctness by 0.085 percentage points (paired 95\% interval [0.041, 0.130]) and tail coverage by 5.08 points ([2.73, 7.35]). The KL difference to the ideal target is -0.07387 nats ([-0.07581, -0.07196]).
+
+
+The lower-envelope cache yields high correctness but almost eliminates tail coverage. Sparse escrow restores the specified tail constraint at a small measured quality cost. Both guarded and unguarded controls are reported; the conservation layer is not reserved for the preferred training estimator. The inclusion estimator has lower target error, while its tail-coverage advantage over accumulated positive residuals is not established.
+
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{../analysis/escrow_frontier.pdf}\caption{Sparse conservation and empirical quality cost. The policy is applied to every baseline on the same fitted probabilities; coverage is guaranteed for the named protected set.}\end{figure}
+
+
+\subsection{Natural-text Transformer experiments}
+
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Experiment & Domain & $\Delta$ NLL & Paired 95\% interval \\
+\midrule
+Shakespeare / Melville & Old domain & -0.0707 & [-0.0749, -0.0665] \\
+Shakespeare / Melville & New domain & -0.0714 & [-0.0758, -0.0669] \\
+Shakespeare / Bryant & Old domain & -0.0685 & [-0.0743, -0.0625] \\
+Shakespeare / Bryant & New domain & -0.0637 & [-0.0704, -0.0570] \\
+\bottomrule
+\end{tabular}
+\caption{Residual versus ordinary sampled fixed-reference training, 20 independently initialized character Transformers per experiment. Units are nats per character; negative differences favor residual training. Melville uses positive residuals; Bryant uses set-conditioned residuals. Test corpora and model initializations differ between experiments.}
+\label{tab:character}
+\end{table}
+
+The estimator change improves held-out log loss under the same query and update budgets. The set-conditioning step does not establish an additional final-NLL advantage over plain positive residuals: its paired intervals include zero, despite its variance guarantee at a fixed parameter. This distinction separates an estimator theorem from a claim about an entire nonlinear optimization trajectory.
+
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{../analysis/language_confirmation.pdf}\caption{Character-Transformer held-out loss change from the initial model. Bands are pointwise 95\% bootstrap intervals obtained by resampling whole seed trajectories.}\end{figure}
+
+
+\subsection{Pretrained SmolLM2-135M with an output adapter}
+
+
+We additionally evaluate HuggingFaceTB/SmolLM2-135M at commit \texttt{93efa2f097d5} (full revision in the protocol). Its 134,515,008-parameter backbone is frozen and a rank-8 output-head LoRA adapter (397,824 parameters, scale 2) is trained. Fixed-prefix hidden states and base logits are cached exactly, which accelerates CPU execution without changing the adapter objective. Twenty prospective adapter/sample seeds vary the adapter and sampled training prefixes. They share pretrained weights and are not independent pretraining runs. Prefixes have 32 tokens; each of six rounds supplies 128 contexts and eight verifier draws per context. Information rounds are 1, 3 and 5, with 24 Adam steps at learning rate 0.001. Evaluation uses 128 fixed Shakespeare and 128 fixed Austen prefixes withheld from adaptation. Pretraining overlap with public texts is unknown.
+
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & Old NLL & New NLL & Old coverage & New coverage \\
+\midrule
+Initial model & 3.5019 & 3.7090 & 100.00 & 100.00 \\
+Sampled fixed reference & 3.5564 & 3.7894 & 91.94 & 89.46 \\
+Positive residual & 3.5039 & 3.7097 & 100.00 & 100.00 \\
+Set-conditioned residual & 3.5034 & 3.7091 & 100.00 & 100.00 \\
+Current hard, neutral skip & 4.1768 & 4.4962 & 53.53 & 41.03 \\
+Current set-conditioned residual & 3.5473 & 3.7328 & 86.95 & 85.44 \\
+\bottomrule
+\end{tabular}
+\caption{SmolLM2 output-adapter experiment, 20 adapter/sample seeds. NLL is nats per subword token. Coverage refers to initial ranks 9--16 of the conditional token distribution, at half their initial mass; it is a probability proxy rather than semantic diversity.}
+\label{tab:smol}
+\end{table}
+
+The set-conditioned fixed-reference variant reduces old-domain NLL by 0.0530 nats per token (paired difference interval [-0.0699, -0.0369]) and new-domain NLL by 0.0804 ([-0.0971, -0.0636]). These runs support improved stability relative to hard resampling, with final loss close to the frozen initial model; they do not establish gains over pretraining itself. The extra set-conditioning improvement over positive residuals is not resolved by the final-NLL intervals.
+
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{../analysis/smollm_confirmation.pdf}\caption{Pretrained-model stability under equal verifier-query budgets. The backbone is frozen; the output adapter is trainable. Bands resample paired adapter/sample seed trajectories.}\end{figure}
+
+
+\subsection{Complete-response escrow on the original GPU pilot}
+
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Q before & Q after & Tail before & Tail after & TV cost \\
+\midrule
+Recursive & 73.73 & 73.70 & 0.00 & 100.00 & 1.393 \\
+Repeated filter & 96.67 & 96.36 & 0.00 & 100.00 & 1.425 \\
+Incremental exact & 93.94 & 93.77 & 62.50 & 100.00 & 0.579 \\
+Fixed reference & 91.74 & 91.63 & 71.88 & 100.00 & 0.336 \\
+\bottomrule
+\end{tabular}
+\caption{Original SmolLM2 GPU pilot, descriptive mean of two seeds. Q is correctness conditional on the canonical benchmark responses; the escrow and TV cost use absolute complete-sequence probabilities, including the complementary event. No significance claim is made from two seeds.}
+\label{tab:original}
+\end{table}
+
+All 70 final split/model/seed states from the 35 completed original GPU lineages are audited, including both prompt orders. Coverage is 100\% for the named rare-style completions after the constraint is applied. This verifies implementation of the certificate; the measured quality and mass-transfer costs determine whether the certificate is useful. The protected set contains both values, including potentially incorrect alternatives, so the experiment does not obtain validity labels for free.
+
+
+\subsection{Checks, failure cases and interpretation}
+
+
+On 100,000 matched eight-draw Monte Carlo batches, set conditioning reduces positive-residual target MSE by 46.4\%. Exhaustive enumeration up to six draws on three outcomes agrees with the positive-polynomial calculation within 1.22e-15. The projection agrees with an independent constrained optimizer on 30 random cases; exhaustive event subsets check the TV cost bound. All recorded neutral current-teacher checks are bitwise exact.
+
+
+Simple proportional log-probability feedback fails to improve convincingly over a tuned exact-reference learner. Grouped and quantized probability memories mitigate some drift but do not match the strongest fixed-reference controls. A raw distinct-trigram score can increase while held-out NLL worsens, so it is not interpreted as useful semantic diversity. The diffusion tail-clock approximation has visible finite-sample error, especially when the initial expected tail count is small; it is not used as an exact neural prediction. Complete exploratory outputs accompany the positive results.

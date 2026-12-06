@@ -1,0 +1,51 @@
+{
+  "seeds": [
+    300
+  ],
+  "name": "memory_weight10",
+  "base_steps": 900,
+  "steps": 100,
+  "generations": 8,
+  "methods": [
+    "sparse_kl",
+    "group_memory",
+    "full_kl",
+    "int4_cache"
+  ],
+  "weight": 10.0,
+  "source_sha256": "ccd6ecd23a9892d6effd69ca35a503f7ede970d899925f8f195f6cfa5422c56c",
+  "corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "device": "CPU",
+  "vocabulary": 65,
+  "train_chars": 892315,
+  "validation_chars": 111539,
+  "test_chars": 111540,
+  "processed_tokens_per_step": 1024,
+  "rare_characters": [
+    "!",
+    "$",
+    "&",
+    "-",
+    "3",
+    "?",
+    "B",
+    "D",
+    "F",
+    "G",
+    "H",
+    "J",
+    "K",
+    "M",
+    "P",
+    "Q",
+    "V",
+    "X",
+    "Y",
+    "Z",
+    "j",
+    "q",
+    "x",
+    "z"
+  ],
+  "test_policy": "Only evaluated at the last generation; all parameters fixed before evaluation."
+}

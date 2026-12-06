@@ -1,0 +1,58 @@
+[
+  {
+    "campaign": "residual_confirmation",
+    "seeds": 40,
+    "methods": 8,
+    "rows": 6080,
+    "complete": true,
+    "source_sha256": "bc4b9265d6f16d8eaa553cdfecc19d6022da685c8ad5f29bdc68fb1b88bc0ceb"
+  },
+  {
+    "campaign": "occupancy_confirmation",
+    "seeds": 40,
+    "methods": 11,
+    "rows": 8360,
+    "complete": true,
+    "source_sha256": "2b43454fb68ffb7e1b33f26cfcc3c9bb63f0a7d6846a03a68c4dc637d7ad7d41"
+  },
+  {
+    "campaign": "residual_language_confirmation",
+    "seeds": 20,
+    "methods": 8,
+    "rows": 1120,
+    "complete": true,
+    "source_sha256": "d8eb59667cdd198ff62365b177fb305912b3178068b7202e0b57dadbd1939487"
+  },
+  {
+    "campaign": "occupancy_language_confirmation",
+    "seeds": 20,
+    "methods": 8,
+    "rows": 1120,
+    "complete": true,
+    "source_sha256": "da204996da845924563274dfad76f98a3689df3b34da8adf614a930f0477de25"
+  },
+  {
+    "campaign": "strong_controls_confirmation",
+    "seeds": 40,
+    "methods": 11,
+    "rows": 8360,
+    "complete": true,
+    "source_sha256": "d082bf0e1f346a392d625ab948a2f74099f8ddf314b85f9da993c80121f455fd"
+  },
+  {
+    "campaign": "contextual_controls_confirmation",
+    "seeds": 40,
+    "methods": 11,
+    "rows": 8360,
+    "complete": true,
+    "source_sha256": "be8783a2f4fce730727cbfa87c876214832acaa77c57e1f9d099a6bd9e4e3b97"
+  },
+  {
+    "campaign": "smollm_confirmation",
+    "seeds": 20,
+    "methods": 6,
+    "rows": 840,
+    "complete": true,
+    "source_sha256": "882eaeaa17cdfbb206f83cc2b8a3ff8b47bf38205f59c538b789a2833b10f125"
+  }
+]

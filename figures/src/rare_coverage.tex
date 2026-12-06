@@ -1,0 +1,78 @@
+\documentclass[10pt,border=2pt]{standalone}
+\input{figures/src/style}
+\input{figures/src/plot_values}
+\newcommand{\coveragecircle}[2]{\fill[cobalt] (#1,#2) circle (2.0pt);}
+\newcommand{\coveragediamond}[2]{\fill[cobalt] (#1,#2+.089) -- (#1+.089,#2) -- (#1,#2-.089) -- (#1-.089,#2) -- cycle;}
+\begin{document}
+\begin{tikzpicture}
+\path[use as bounding box] (0,0) rectangle (15.55,5.74);
+\node[panel] at (.12,5.40) {\lettermark{A} Correctness and rare answer coverage};
+\node[panel] at (9.45,5.40) {\lettermark{B} Gain in coverage};
+\node[note,anchor=base west] at (.12,4.99) {Coverage of rare valid answers (\%)};
+\node[note,anchor=base west] at (9.45,4.99) {Relative to ordinary accumulation};
+\draw[rulegray,line width=.5pt] (9.12,.62) -- (9.12,5.47);
+
+\begin{scope}[shift={(.80,1.14)}]
+\foreach \y/\label in {0/0,.8425/25,1.685/50,2.5275/75,3.37/100} {
+  \draw[grid] (0,\y) -- (7.1,\y);
+  \node[ticks,anchor=east] at (-.11,\y) {\label};
+}
+\foreach \x/\label in {.8256/96.50,2.4767/96.60,4.1279/96.70,5.7791/96.80} {
+  \draw[axis] (\x,0) -- ++(0,-.08);
+  \node[ticks,anchor=north] at (\x,-.15) {\label};
+}
+\draw[axis] (0,3.39) -- (0,0) -- (7.1,0);
+\node[font=\small] at (3.55,-.63) {Correctness probability (\%)};
+
+\coordinate (avg) at (\coverageAverageX,\coverageAverageY);
+\coordinate (res) at (\coverageResidualX,\coverageResidualY);
+\coordinate (inc) at (\coverageInclusionX,\coverageInclusionY);
+\coordinate (exact) at (\coverageExactX,\coverageExactY);
+\coordinate (cache) at (\coverageCacheX,\coverageCacheY);
+\draw[muted,line width=.55pt] (avg) -- (1.22,1.99) -- (1.43,1.85);
+\node[anchor=west,font=\small] at (1.50,1.85) {Ordinary accumulation};
+
+\draw[cobalt,line width=.6pt] (res) -- (1.74,3.12) -- (1.57,3.12);
+\node[anchor=west,font=\small,text=cobalt] at (.12,3.18) {Residual};
+\node[anchor=west,font=\small,text=cobalt] at (.12,2.91) {accumulation};
+
+\draw[cobalt,line width=.6pt] (inc) -- (3.72,2.65) -- (3.91,2.65);
+\node[anchor=west,font=\small,text=cobalt] at (3.97,2.65) {Inclusion weights};
+
+\draw[muted,line width=.55pt] (exact) -- (4.75,3.11) -- (4.99,3.11);
+\node[anchor=west,font=\small] at (5.04,3.11) {Exact reference};
+
+\draw[vermilion,line width=.6pt] (cache) -- (4.81,.47) -- (4.49,.47);
+\node[anchor=east,font=\small,text=vermilion] at (4.44,.47) {Minimum score cache};
+
+\fill[ink] (avg) circle (2.2pt);
+\fill[cobalt] (res) circle (2.2pt);
+\fill[cobalt] (inc) ++(0,.10) -- ++(.10,-.10) -- ++(-.10,-.10) -- ++(-.10,.10) -- cycle;
+\draw[muted,fill=white,thick] (exact) ++(-.071,-.071) rectangle ++(.142,.142);
+\draw[vermilion,line width=.95pt] (cache) ++(-.07,-.07) -- ++(.14,.14)
+  (cache) ++(-.07,.07) -- ++(.14,-.14);
+\end{scope}
+
+\begin{scope}[shift={(9.58,1.40)}]
+\foreach \x/\label in {0/0,.90/2,1.80/4,2.70/6,3.60/8,4.50/10} {
+  \draw[grid] (\x,0) -- (\x,2.86);
+  \draw[axis] (\x,0) -- ++(0,-.08);
+  \node[ticks,anchor=north] at (\x,-.13) {\label};
+}
+\draw[axis] (0,0) -- (4.50,0);
+\node[anchor=west,font=\small] at (.10,2.73) {Residual accumulation};
+\node[anchor=west,font=\small] at (.10,1.43) {With inclusion weights};
+\foreach \low/\mid/\high/\y/\est/\symbol in {
+  \ResidualLowerX/\ResidualEstimateX/\ResidualUpperX/2.22/\ResidualEstimate/circle,
+  \InclusionLowerX/\InclusionEstimateX/\InclusionUpperX/.92/\InclusionEstimate/diamond%
+} {
+  \draw[cobalt,line width=1.05pt] (\low,\y) -- (\high,\y);
+  \draw[cobalt,line width=1.05pt] (\low,\y-.09) -- (\low,\y+.09)
+    (\high,\y-.09) -- (\high,\y+.09);
+  \csname coverage\symbol\endcsname{\mid}{\y}
+  \node[anchor=west,font=\small\bfseries,text=cobalt] at (\high+.14,\y) {$+\est$};
+}
+\node[font=\small] at (2.25,-.63) {Percentage points};
+\end{scope}
+\end{tikzpicture}
+\end{document}

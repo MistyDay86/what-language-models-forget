@@ -1,0 +1,14 @@
+{
+  "independent_projection_checks": {
+    "convex_solver_cases": 30,
+    "max_solution_difference": 2.2852519648841607e-07,
+    "max_exhaustive_event_bound_error": 2.255140518769849e-16,
+    "retention_fraction": 0.51
+  },
+  "original_gpu_lineages": 35,
+  "evaluated_final_splits": 70,
+  "all_event_cost_bounds_pass": true,
+  "rho": 0.51,
+  "selection": "both rare-style value variants; no truth used for selection",
+  "scope": "exact complete token-sequence probabilities plus the complementary event"
+}

@@ -1,0 +1,37 @@
+{
+  "seeds": [
+    3000,
+    3001,
+    3002,
+    3003
+  ],
+  "name": "strong_controls_discovery",
+  "strength": 1.0,
+  "methods": [
+    "fixed_hard",
+    "fixed_residual",
+    "fixed_rb",
+    "fixed_ht",
+    "fixed_avg",
+    "fixed_residual_avg",
+    "fixed_ht_avg",
+    "fixed_lower_cache",
+    "fixed_low_lr",
+    "fixed_very_low_lr",
+    "fixed_exact"
+  ],
+  "source_sha256": "d082bf0e1f346a392d625ab948a2f74099f8ddf314b85f9da993c80121f455fd",
+  "samples_per_context": 16,
+  "response_support": 64,
+  "styles": 32,
+  "generation_steps": 16,
+  "generations": 18,
+  "information_events": [
+    1,
+    7,
+    13
+  ],
+  "verifier": "binary factual penalty plus independent graded outcome utilities U[-0.2,0.2]",
+  "loss": "unnormalized weighted likelihood; normalized target used only in diagnostics",
+  "phase": "exploratory"
+}

@@ -1,0 +1,35 @@
+{
+  "seeds": [
+    1000,
+    1001,
+    1002,
+    1003
+  ],
+  "name": "occupancy_discovery",
+  "strength": 1.0,
+  "methods": [
+    "frozen",
+    "recursive",
+    "fixed_hard",
+    "fixed_residual",
+    "fixed_rb",
+    "fixed_rb_hard",
+    "fixed_exact",
+    "incremental_hard_skip",
+    "incremental_residual",
+    "incremental_rb",
+    "incremental_exact"
+  ],
+  "source_sha256": "2576c46c7a00942805b3ab08c47681c17e9089f901f2324218ea15b71c89a539",
+  "samples_per_context": 16,
+  "response_support": 64,
+  "styles": 32,
+  "generation_steps": 16,
+  "generations": 18,
+  "information_events": [
+    1,
+    7,
+    13
+  ],
+  "phase": "exploratory"
+}
